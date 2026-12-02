@@ -13,7 +13,7 @@ export default function DashboardLayout({
       <div className="min-h-dvh bg-[#f5f6fc]">
         <Sidebar />
         <main className="min-h-dvh min-w-0 pt-[calc(4rem+env(safe-area-inset-top))] lg:ml-64 lg:pt-0">
-          <div className="mx-auto w-full max-w-[1440px] px-4 pb-[calc(5rem+env(safe-area-inset-bottom))] pt-5 sm:px-7 sm:pt-8 lg:px-10 lg:py-10">
+          <div className="mx-auto w-full max-w-[1320px] px-4 pb-[calc(5rem+env(safe-area-inset-bottom))] pt-5 sm:px-7 sm:pt-8 lg:px-10 lg:py-10">
             {children}
           </div>
         </main>

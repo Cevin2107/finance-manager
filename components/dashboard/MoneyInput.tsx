@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState, type ChangeEvent } from 'react';
+import { useId, useRef, useState, type ChangeEvent } from 'react';
 import { formatMoney, inputClassName } from '@/components/dashboard/FinanceUI';
 
 const suggestionMultipliers = [1_000, 10_000, 100_000] as const;
@@ -26,16 +26,19 @@ function getCursorPosition(value: string, digitsBeforeCursor: number) {
 }
 
 export function MoneyInput({
+  label,
   value,
   onChange,
   required = false,
   placeholder = 'Ví dụ: 150.000',
 }: {
+  label?: string;
   value: number;
   onChange: (value: number) => void;
   required?: boolean;
   placeholder?: string;
 }) {
+  const id = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const displayValue = formatAmount(value);
   const [showSuggestions, setShowSuggestions] = useState(false);
@@ -75,8 +78,10 @@ export function MoneyInput({
         }
       }}
     >
+      {label && <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-slate-700">{label}</label>}
       <div className="relative">
         <input
+          id={id}
           ref={inputRef}
           required={required}
           type="text"

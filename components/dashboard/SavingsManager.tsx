@@ -111,16 +111,16 @@ export function SavingsManager() {
   };
 
   return (
-    <div>
+    <div className="finance-page">
       <PageHeader
-        eyebrow="Dành dụm cho điều quan trọng"
+        icon={Target}
         title="Mục tiêu tiết kiệm"
         description="Chia nhỏ mục tiêu thành từng bước, theo dõi số tiền đã góp và tiến độ mỗi ngày."
         action={<button type="button" onClick={() => setIsGoalOpen(true)} className={`${primaryButtonClassName} w-full sm:w-auto`}><Plus size={17} /> Tạo mục tiêu</button>}
       />
 
       <div className="mb-6 grid gap-4 sm:grid-cols-[1.4fr_1fr]">
-        <div className="rounded-2xl bg-amber-400 p-6 text-amber-950">
+        <div className="rounded-3xl border border-amber-200 bg-gradient-to-br from-amber-100 to-orange-50 p-5 text-amber-950 sm:p-6">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-sm font-medium text-amber-950/70">Tổng tiền đã dành dụm</p>
@@ -130,7 +130,7 @@ export function SavingsManager() {
             <span className="rounded-2xl bg-white/40 p-3"><Coins size={23} /></span>
           </div>
           <div className="mt-5 h-2 overflow-hidden rounded-full bg-amber-950/10">
-            <div className="h-full rounded-full bg-amber-950" style={{ width: `${overallProgress}%` }} />
+            <div className="overview-progress h-full rounded-full bg-amber-600" style={{ width: `${overallProgress}%` }} />
           </div>
           <p className="mt-2 text-xs font-semibold">{overallProgress}% hoàn thành tổng mục tiêu</p>
         </div>
@@ -138,7 +138,6 @@ export function SavingsManager() {
           <span className="inline-flex rounded-xl bg-emerald-50 p-2.5 text-emerald-700"><Target size={19} /></span>
           <p className="mt-4 text-sm text-slate-500">Mục tiêu đang theo dõi</p>
           <p className="mt-1 text-3xl font-semibold text-slate-950">{goals.length}</p>
-          <p className="mt-2 text-sm text-slate-500">Từng bước nhỏ cũng là tiến bộ.</p>
         </div>
       </div>
 
@@ -148,7 +147,7 @@ export function SavingsManager() {
             const progress = goal.targetAmount > 0 ? Math.min(100, Math.round((goal.currentAmount / goal.targetAmount) * 100)) : 0;
             const remaining = Math.max(0, goal.targetAmount - goal.currentAmount);
             return (
-              <article key={goal.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+              <article key={goal.id} className="rounded-2xl finance-surface border bg-white p-5 sm:p-6">
                 <div className="flex min-w-0 items-start justify-between gap-3">
                   <div className="flex min-w-0 items-start gap-3">
                     <span className="rounded-xl bg-amber-50 p-3 text-amber-700"><Target size={20} /></span>
@@ -182,14 +181,14 @@ export function SavingsManager() {
           })}
         </div>
       ) : (
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-2xl finance-surface border bg-white p-5">
           <EmptyState title="Chưa có mục tiêu tiết kiệm" description="Tạo mục tiêu đầu tiên và bắt đầu tích lũy cho những điều bạn mong muốn." />
         </div>
       )}
 
       {(isGoalOpen || selectedGoal) && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/40 p-0 sm:items-center sm:p-4" onMouseDown={(event) => event.target === event.currentTarget && (setIsGoalOpen(false), setSelectedGoal(null))}>
-          <div role="dialog" aria-modal="true" aria-labelledby="saving-dialog-title" className="max-h-[calc(100dvh-0.5rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-2xl bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-xl sm:max-h-[90vh] sm:rounded-2xl sm:p-6">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/45 p-0 backdrop-blur-[2px] sm:items-center sm:p-4" onMouseDown={(event) => event.target === event.currentTarget && (setIsGoalOpen(false), setSelectedGoal(null))}>
+          <div role="dialog" aria-modal="true" aria-labelledby="saving-dialog-title" className="max-h-[calc(100dvh-0.5rem)] w-full max-w-md overflow-y-auto overscroll-contain finance-sheet rounded-t-3xl bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-xl sm:max-h-[90vh] sm:rounded-3xl sm:p-6">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 id="saving-dialog-title" className="text-xl font-semibold text-slate-950">

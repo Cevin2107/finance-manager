@@ -85,9 +85,9 @@ export function BudgetManager() {
   };
 
   return (
-    <div>
+    <div className="finance-page">
       <PageHeader
-        eyebrow="Chủ động chi tiêu"
+        icon={WalletCards}
         title="Ngân sách"
         description="Đặt giới hạn cho từng danh mục và theo dõi số tiền đã dùng trong tháng."
         action={<button type="button" onClick={() => setIsOpen(true)} className={`${primaryButtonClassName} w-full sm:w-auto`}><Plus size={17} /> Đặt ngân sách</button>}
@@ -98,13 +98,13 @@ export function BudgetManager() {
           <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-500">Chọn tháng</span>
           <input type="month" value={selectedMonth} onChange={(event) => setSelectedMonth(event.target.value)} className={inputClassName} />
         </label>
-        <div className="grid grid-cols-1 gap-4 rounded-2xl bg-emerald-900 p-5 text-white min-[420px]:grid-cols-2">
+        <div className="grid grid-cols-2 gap-3 rounded-2xl bg-indigo-50 p-4 text-indigo-950 sm:p-5">
           <div>
-            <p className="text-sm text-emerald-100">Đã chi trong ngân sách</p>
+            <p className="text-sm text-indigo-800">Đã chi trong ngân sách</p>
             <p className="mt-2 break-words text-lg font-semibold [overflow-wrap:anywhere] sm:text-xl">{formatMoney(totalSpent)}</p>
           </div>
           <div>
-            <p className="text-sm text-emerald-100">Tổng hạn mức</p>
+            <p className="text-sm text-indigo-800">Tổng hạn mức</p>
             <p className="mt-2 break-words text-lg font-semibold [overflow-wrap:anywhere] sm:text-xl">{formatMoney(totalLimit)}</p>
           </div>
         </div>
@@ -119,7 +119,7 @@ export function BudgetManager() {
               const exceeded = spent > budget.limit;
 
               return (
-                <article key={budget.id} className="rounded-2xl border border-slate-200 p-5">
+                <article key={budget.id} className="min-w-0 rounded-2xl border border-indigo-100 bg-indigo-50/45 p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <span className={`rounded-xl p-2.5 ${exceeded ? 'bg-rose-50 text-rose-600' : 'bg-emerald-50 text-emerald-700'}`}>
@@ -136,8 +136,8 @@ export function BudgetManager() {
                     <p className="break-words text-lg font-semibold text-slate-900 [overflow-wrap:anywhere]">{formatMoney(spent)}</p>
                     <p className="text-sm text-slate-500">/ {formatMoney(budget.limit)}</p>
                   </div>
-                  <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-slate-100">
-                    <div className={`h-full rounded-full transition-all ${exceeded ? 'bg-rose-500' : percent >= 80 ? 'bg-amber-400' : 'bg-emerald-600'}`} style={{ width: `${Math.min(100, percent)}%` }} />
+                  <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-indigo-100">
+                    <div className={`overview-progress h-full rounded-full ${exceeded ? 'bg-rose-500' : percent >= 80 ? 'bg-amber-400' : 'bg-emerald-600'}`} style={{ width: `${Math.min(100, percent)}%` }} />
                   </div>
                   <p className={`mt-2 text-xs font-medium ${exceeded ? 'text-rose-600' : 'text-slate-500'}`}>{percent}% hạn mức</p>
                 </article>
@@ -150,8 +150,8 @@ export function BudgetManager() {
       </Panel>
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/40 p-0 sm:items-center sm:p-4" onMouseDown={(event) => event.target === event.currentTarget && setIsOpen(false)}>
-          <div role="dialog" aria-modal="true" aria-labelledby="budget-dialog-title" className="max-h-[calc(100dvh-0.5rem)] w-full max-w-md overflow-y-auto overscroll-contain rounded-t-2xl bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-xl sm:max-h-[90vh] sm:rounded-2xl sm:p-6">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/45 p-0 backdrop-blur-[2px] sm:items-center sm:p-4" onMouseDown={(event) => event.target === event.currentTarget && setIsOpen(false)}>
+          <div role="dialog" aria-modal="true" aria-labelledby="budget-dialog-title" className="max-h-[calc(100dvh-0.5rem)] w-full max-w-md overflow-y-auto overscroll-contain finance-sheet rounded-t-3xl bg-white p-5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] shadow-xl sm:max-h-[90vh] sm:rounded-3xl sm:p-6">
             <h2 id="budget-dialog-title" className="text-xl font-semibold text-slate-950">Đặt ngân sách</h2>
             <p className="mt-1 text-sm text-slate-500">{monthLabel}</p>
             <form onSubmit={saveBudget} noValidate className="mt-5 space-y-4">

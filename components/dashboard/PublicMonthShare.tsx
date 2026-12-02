@@ -57,27 +57,27 @@ export function PublicMonthShare({ token }: { token: string }) {
     });
 
     return (
-      <main className="min-h-dvh bg-[#f7f8f6] px-4 py-[calc(2rem+env(safe-area-inset-top))] sm:px-6 sm:py-12">
+      <main className="min-h-dvh finance-gate px-4 py-[calc(2rem+env(safe-area-inset-top))] sm:px-6 sm:py-12">
         <div className="mx-auto max-w-3xl">
-          <header className="mb-7 flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-700 text-white">
+          <header className="overview-balance mb-5 flex items-center gap-3 overflow-hidden rounded-3xl p-5 text-white sm:p-7">
+            <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-white">
               <PiggyBank size={23} />
             </span>
-            <div>
-              <p className="text-sm font-semibold text-emerald-700">Sổ Thu Chi</p>
-              <h1 className="text-xl font-semibold text-slate-950">Thu chi {monthLabel}</h1>
+            <div className="relative">
+              <p className="text-sm font-semibold text-indigo-100">Sổ Thu Chi</p>
+              <h1 className="text-xl font-bold tracking-tight sm:text-3xl">Thu chi {monthLabel}</h1>
             </div>
           </header>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
+            <section className="overview-income min-w-0 rounded-2xl border p-3 sm:p-5">
               <div className="flex items-center gap-2 text-sm text-slate-500">
                 <ArrowDownLeft size={17} className="text-emerald-700" />
                 Tổng thu
               </div>
               <p className="mt-3 break-words text-xl font-semibold text-slate-950 [overflow-wrap:anywhere] sm:text-2xl">{formatMoney(income)}</p>
             </section>
-            <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <section className="overview-expense min-w-0 rounded-2xl border p-3 sm:p-5">
               <div className="flex items-center gap-2 text-sm text-slate-500">
                 <ArrowUpRight size={17} className="text-rose-600" />
                 Tổng chi
@@ -86,7 +86,7 @@ export function PublicMonthShare({ token }: { token: string }) {
             </section>
           </div>
 
-          <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+          <section className="finance-surface mt-5 rounded-3xl border bg-white p-4 sm:p-6">
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="font-semibold text-slate-950">Các giao dịch</h2>
@@ -132,12 +132,12 @@ export function PublicMonthShare({ token }: { token: string }) {
   }
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-[#f7f8f6] px-4 py-[calc(2.5rem+env(safe-area-inset-top))]">
-      <section className="w-full max-w-md rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-9">
-        <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700">
+    <main className="flex min-h-dvh items-center justify-center finance-gate px-4 py-[calc(2.5rem+env(safe-area-inset-top))]">
+      <section className="finance-surface w-full max-w-md rounded-3xl border bg-white p-6 sm:p-9">
+        <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700">
           <LockKeyhole size={23} />
         </div>
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-emerald-700">
+        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-indigo-700">
           Sổ Thu Chi
         </p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950">
@@ -151,7 +151,6 @@ export function PublicMonthShare({ token }: { token: string }) {
             <span className="mb-2 block text-sm font-medium text-slate-700">Mã truy cập</span>
             <input
               required
-              autoFocus
               type="text"
               inputMode="numeric"
               pattern="[0-9]{6}"
@@ -159,13 +158,13 @@ export function PublicMonthShare({ token }: { token: string }) {
               autoComplete="one-time-code"
               value={password}
               onChange={(event) => setPassword(event.target.value.replace(/\D/g, '').slice(0, 6))}
-              className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-center font-mono text-xl tracking-[0.4em] text-slate-900 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10"
+              className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-center font-mono text-xl tracking-[0.4em] text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
             />
           </label>
           <button
             type="submit"
             disabled={isLoading || password.length !== 6}
-            className="inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
+            className="finance-primary inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-indigo-700 px-4 text-sm font-semibold text-white transition hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isLoading ? 'Đang kiểm tra…' : 'Xem báo cáo tháng'}
           </button>

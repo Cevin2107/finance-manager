@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { ArrowDownLeft, ArrowUpRight, CircleDollarSign } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, ChartNoAxesCombined, CircleDollarSign } from 'lucide-react';
 import { useFinanceData } from '@/lib/finance-store';
 import { EmptyState, formatMoney, PageHeader, Panel } from '@/components/dashboard/FinanceUI';
 
@@ -61,9 +61,9 @@ export function ReportsAnalytics() {
   const largestCategory = Math.max(1, ...categories.map(([, value]) => value));
 
   return (
-    <div>
+    <div className="finance-page">
       <PageHeader
-        eyebrow="Nhìn lại dòng tiền"
+        icon={ChartNoAxesCombined}
         title="Báo cáo"
         description="Hiểu xu hướng thu chi và những danh mục đang chiếm phần lớn ngân sách của bạn."
         action={
@@ -71,7 +71,7 @@ export function ReportsAnalytics() {
             aria-label="Khoảng thời gian báo cáo"
             value={range}
             onChange={(event) => setRange(Number(event.target.value))}
-            className="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-700 outline-none focus:border-emerald-500 sm:w-auto"
+            className="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-700 outline-none focus:border-indigo-500 sm:w-auto"
           >
             <option value={3}>3 tháng gần nhất</option>
             <option value={6}>6 tháng gần nhất</option>
@@ -80,19 +80,19 @@ export function ReportsAnalytics() {
         }
       />
 
-      <div className="mb-6 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+        <div className="overview-income min-w-0 rounded-2xl border p-4 sm:p-5">
           <span className="inline-flex rounded-xl bg-emerald-50 p-2.5 text-emerald-700"><ArrowDownLeft size={19} /></span>
           <p className="mt-4 text-sm text-slate-500">Tổng tiền vào</p>
           <p className="mt-1 break-words text-xl font-semibold text-slate-950 [overflow-wrap:anywhere] sm:text-2xl">{formatMoney(income)}</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="overview-expense min-w-0 rounded-2xl border p-4 sm:p-5">
           <span className="inline-flex rounded-xl bg-rose-50 p-2.5 text-rose-600"><ArrowUpRight size={19} /></span>
           <p className="mt-4 text-sm text-slate-500">Tổng tiền ra</p>
           <p className="mt-1 break-words text-xl font-semibold text-slate-950 [overflow-wrap:anywhere] sm:text-2xl">{formatMoney(expense)}</p>
         </div>
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <span className="inline-flex rounded-xl bg-blue-50 p-2.5 text-blue-700"><CircleDollarSign size={19} /></span>
+        <div className="col-span-2 min-w-0 rounded-2xl border border-indigo-100 bg-indigo-50 p-4 sm:col-span-1 sm:p-5">
+          <span className="inline-flex rounded-xl bg-indigo-100 p-2.5 text-indigo-700"><CircleDollarSign size={19} /></span>
           <p className="mt-4 text-sm text-slate-500">Tỷ lệ tiết kiệm</p>
           <p className="mt-1 text-xl font-semibold text-slate-950 sm:text-2xl">{savingsRate}%</p>
         </div>
@@ -112,8 +112,8 @@ export function ReportsAnalytics() {
                     contentStyle={{ borderRadius: 12, border: '1px solid #e2e8f0' }}
                   />
                   <Legend />
-                  <Bar dataKey="income" name="Thu nhập" fill="#059669" radius={[5, 5, 0, 0]} />
-                  <Bar dataKey="expense" name="Chi tiêu" fill="#fb7185" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="income" name="Thu nhập" fill="#0f9b75" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="expense" name="Chi tiêu" fill="#ed6494" radius={[5, 5, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -132,7 +132,7 @@ export function ReportsAnalytics() {
                     <span className="break-words text-right font-semibold text-slate-900 [overflow-wrap:anywhere]">{formatMoney(value)}</span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-slate-100">
-                    <div className="h-full rounded-full bg-emerald-600" style={{ width: `${Math.max(3, (value / largestCategory) * 100)}%` }} />
+                    <div className="overview-progress h-full rounded-full bg-indigo-500" style={{ width: `${Math.max(3, (value / largestCategory) * 100)}%` }} />
                   </div>
                 </div>
               ))}
