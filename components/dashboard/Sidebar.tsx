@@ -20,7 +20,7 @@ const navigation = [
   { name: 'Tổng quan', href: '/dashboard', icon: LayoutDashboard },
   { name: 'Giao dịch', href: '/dashboard/transactions', icon: ReceiptText },
   { name: 'Ngân sách', href: '/dashboard/budget', icon: WalletCards },
-  { name: 'Mục tiêu tiết kiệm', href: '/dashboard/savings', icon: PiggyBank },
+  { name: 'Mục tiêu tiết kiệm', mobileName: 'Mục tiêu', href: '/dashboard/savings', icon: PiggyBank },
   { name: 'Báo cáo', href: '/dashboard/reports', icon: BarChart3 },
 ];
 
@@ -43,6 +43,8 @@ export function Sidebar() {
     }
   }
 
+  const isActive = (href: string) => pathname === href || (href !== '/dashboard' && pathname.startsWith(`${href}/`));
+
   const navigationContent = (
     <>
       <div className="flex items-center gap-3 px-5 py-6">
@@ -61,9 +63,7 @@ export function Sidebar() {
       <nav className="space-y-1 px-3">
         {navigation.map((item) => {
           const Icon = item.icon;
-          const active =
-            pathname === item.href ||
-            (item.href !== '/dashboard' && pathname.startsWith(`${item.href}/`));
+          const active = isActive(item.href);
 
           return (
             <Link
@@ -113,12 +113,30 @@ export function Sidebar() {
         <button
           type="button"
           aria-label={isOpen ? 'Đóng menu' : 'Mở menu'}
+          aria-expanded={isOpen}
           onClick={() => setIsOpen(!isOpen)}
           className="min-h-11 min-w-11 rounded-lg p-2 text-slate-700 hover:bg-slate-100"
         >
           {isOpen ? <X size={21} /> : <Menu size={21} />}
         </button>
       </div>
+
+      <nav aria-label="Điều hướng chính" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-indigo-100 bg-white/95 px-1 pt-1.5 pb-[calc(.375rem+env(safe-area-inset-bottom))] shadow-[0_-4px_24px_#312e8110] backdrop-blur lg:hidden">
+        {navigation.map(({ name, mobileName, href, icon: Icon }) => {
+          const active = isActive(href);
+          return (
+            <Link key={href} href={href} aria-current={active ? 'page' : undefined} className={clsx(
+              'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-0.5 text-center text-[10px] font-semibold leading-tight',
+              active ? 'text-indigo-800' : 'text-slate-600 hover:text-indigo-800',
+            )}>
+              <span className={clsx('rounded-full px-3 py-1', active && 'bg-indigo-100')}>
+                <Icon size={18} aria-hidden="true" />
+              </span>
+              {mobileName ?? name}
+            </Link>
+          );
+        })}
+      </nav>
 
       {isOpen && (
         <button
@@ -132,7 +150,7 @@ export function Sidebar() {
       <aside
         className={clsx(
           'fixed inset-y-0 left-0 z-40 flex max-h-dvh w-64 flex-col overflow-y-auto overscroll-contain border-r border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] transition-transform lg:translate-x-0',
-          isOpen ? 'translate-x-0' : '-translate-x-full'
+          isOpen ? 'visible translate-x-0' : 'invisible -translate-x-full lg:visible'
         )}
       >
         {navigationContent}

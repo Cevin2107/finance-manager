@@ -28,3 +28,61 @@ body {
     font-size: 16px;
   }
 }
+
+.overview-balance {
+  position: relative;
+  background: radial-gradient(ellipse at 91% 0%, #7659e6, transparent 60%), linear-gradient(125deg, #26206a, #4732a1);
+  box-shadow: 0 12px 28px #35258930;
+}
+
+.overview-balance::before {
+  position: absolute;
+  top: -118px;
+  right: -82px;
+  width: 285px;
+  aspect-ratio: 1;
+  border: 1px solid #ffffff38;
+  border-radius: 50%;
+  box-shadow: 0 0 0 25px #ffffff12, 0 0 0 51px #ffffff0d, 0 0 0 77px #ffffff08;
+  content: "";
+}
+
+.overview-income {
+  border-color: #bbf7df;
+  background: linear-gradient(145deg, #ddfaee, #f1fcf7);
+  color: #07614c;
+}
+
+.overview-expense {
+  border-color: #fecdd9;
+  background: linear-gradient(145deg, #ffe3eb, #fff4f7);
+  color: #9f2048;
+}
+
+.overview .overview-panel {
+  border-color: #e3e6f1;
+  box-shadow: 0 4px 16px #24234e08;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .overview-progress {
+    transform-origin: left center;
+    animation: overview-progress-in 550ms ease-out both;
+  }
+
+  @keyframes overview-progress-in {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .overview-stat {
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+
+  .overview-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #24234e14;
+  }
+}

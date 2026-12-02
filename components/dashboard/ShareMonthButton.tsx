@@ -12,7 +12,7 @@ const expirationOptions = [
   { days: 30, label: '30 ngày' },
 ];
 
-export function ShareMonthButton() {
+export function ShareMonthButton({ className }: { className?: string } = {}) {
   const { transactions } = useFinanceData();
   const notify = useToast();
   const [isOpen, setIsOpen] = useState(false);
@@ -77,7 +77,7 @@ export function ShareMonthButton() {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 sm:w-auto"
+        className={className ?? "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 sm:w-auto"}
       >
         <Share2 size={17} />
         Chia sẻ tháng này
