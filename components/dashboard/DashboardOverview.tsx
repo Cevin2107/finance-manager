@@ -68,36 +68,36 @@ export function DashboardOverview() {
     <div className="overview mx-auto flex w-full max-w-[1240px] flex-col gap-5 sm:gap-6">
       <header className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
         <div>
-          <p className="mb-2 inline-flex items-center gap-2 rounded-full bg-indigo-100 px-3 py-1 text-xs font-semibold text-indigo-800">
+          <p className="mb-2 inline-flex items-center gap-2 rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">
             <CalendarDays size={14} aria-hidden="true" />
             {monthLabel}
           </p>
           <h1 className="text-[2rem] leading-tight font-bold tracking-tight text-slate-950 sm:text-[2.75rem]">Tổng quan tài chính</h1>
         </div>
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
-          <Link href="/dashboard/transactions?new=1" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-800 active:scale-[.98] motion-reduce:transform-none sm:flex-none">
+          <Link href="/dashboard/transactions?new=1" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-800 active:scale-[.98] motion-reduce:transform-none sm:flex-none">
             <Plus size={18} aria-hidden="true" />
             Thêm giao dịch
           </Link>
-          <ShareMonthButton className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-white px-3 py-2.5 text-sm font-semibold text-indigo-800 transition hover:bg-indigo-50 sm:flex-none" />
+          <ShareMonthButton className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-white px-3 py-2.5 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 sm:flex-none" />
         </div>
       </header>
 
       <div className="grid gap-3 lg:grid-cols-[1.25fr_1fr] xl:gap-5">
         <section className="overview-balance min-w-0 overflow-hidden rounded-3xl p-5 text-white sm:p-7">
           <div className="relative">
-            <div className="flex items-center gap-2.5 text-sm font-medium text-indigo-100">
+            <div className="flex items-center gap-2.5 text-sm font-medium text-emerald-100">
               <span className="rounded-xl bg-white/15 p-2"><Wallet size={18} aria-hidden="true" /></span>
               Tiền còn để chi
             </div>
             <p className="mt-3 text-[clamp(1.75rem,7vw,3.25rem)] leading-tight font-bold tracking-tight tabular-nums [overflow-wrap:anywhere]">{formatMoney(spendableBalance)}</p>
             <div className="mt-5 grid grid-cols-2 gap-3 border-t border-white/20 pt-3 sm:gap-6">
               <div className="min-w-0">
-                <p className="text-xs text-indigo-100">Tổng số dư</p>
+                <p className="text-xs text-emerald-100">Tổng số dư</p>
                 <p className="mt-1 font-semibold tabular-nums [overflow-wrap:anywhere]">{formatMoney(totalBalance)}</p>
               </div>
               <div className="min-w-0">
-                <p className="text-xs text-indigo-100">Đã dành cho mục tiêu</p>
+                <p className="text-xs text-emerald-100">Đã dành cho mục tiêu</p>
                 <p className="mt-1 font-semibold tabular-nums [overflow-wrap:anywhere]">{formatMoney(savedBalance)}</p>
               </div>
             </div>
@@ -113,15 +113,15 @@ export function DashboardOverview() {
               <p className="mt-1 text-xs">{count} giao dịch tháng này</p>
             </section>
           ))}
-          <section className="col-span-2 flex min-w-0 items-center gap-3 rounded-2xl border border-violet-100 bg-white p-3.5 sm:px-5">
-            <span className="shrink-0 rounded-xl bg-violet-100 p-2 text-violet-700"><ChartNoAxesCombined size={19} aria-hidden="true" /></span>
+          <section className="col-span-2 flex min-w-0 items-center gap-3 rounded-2xl border border-teal-100 bg-white p-3.5 sm:px-5">
+            <span className="shrink-0 rounded-xl bg-teal-100 p-2 text-teal-700"><ChartNoAxesCombined size={19} aria-hidden="true" /></span>
             <div className="min-w-0 flex-1">
               <h2 className="text-sm font-semibold text-slate-900">Tỷ lệ tiết kiệm tháng này</h2>
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-violet-100" aria-hidden="true">
-                <div className="overview-progress h-full rounded-full bg-violet-600" style={{ width: `${Math.min(100, savingsRate)}%` }} />
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-teal-100" aria-hidden="true">
+                <div className="overview-progress h-full rounded-full bg-teal-600" style={{ width: `${Math.min(100, savingsRate)}%` }} />
               </div>
             </div>
-            <p className="font-bold text-violet-700 tabular-nums">{savingsRate}%</p>
+            <p className="font-bold text-teal-700 tabular-nums">{savingsRate}%</p>
           </section>
         </div>
       </div>
@@ -130,7 +130,7 @@ export function DashboardOverview() {
           className="overview-panel"
           title="Chi tiêu theo mục đích"
           description="Tỷ trọng trong tổng chi tháng này"
-          action={<Link href="/dashboard/reports" className="shrink-0 rounded-lg bg-indigo-50 px-2.5 py-2 text-xs font-semibold text-indigo-800 hover:bg-indigo-100">Báo cáo</Link>}
+          action={<Link href="/dashboard/reports" className="shrink-0 rounded-lg bg-emerald-50 px-2.5 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">Báo cáo</Link>}
         >
           {categories.length ? (
             <div className="space-y-5">
@@ -142,7 +142,7 @@ export function DashboardOverview() {
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-slate-100">
                     <div
-                      className={`overview-progress h-full rounded-full ${['bg-indigo-600', 'bg-violet-500', 'bg-sky-500', 'bg-teal-500'][index]}`}
+                      className={`overview-progress h-full rounded-full ${['bg-emerald-700', 'bg-teal-600', 'bg-sky-600', 'bg-lime-600'][index]}`}
                       style={{ width: `${expenses > 0 ? (amount / expenses) * 100 : 0}%` }}
                     />
                   </div>
@@ -158,7 +158,7 @@ export function DashboardOverview() {
           className="overview-panel"
           title="Giao dịch gần đây"
           description="Những khoản thu chi mới nhất"
-          action={<Link href="/dashboard/transactions" className="shrink-0 rounded-lg bg-indigo-50 px-2.5 py-2 text-xs font-semibold text-indigo-800 hover:bg-indigo-100">Tất cả</Link>}
+          action={<Link href="/dashboard/transactions" className="shrink-0 rounded-lg bg-emerald-50 px-2.5 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">Tất cả</Link>}
         >
           {recentTransactions.length ? (
             <div className="divide-y divide-slate-100">
@@ -188,7 +188,7 @@ export function DashboardOverview() {
           className="overview-panel"
           title="Ngân sách tháng"
           description="Theo dõi hạn mức chi tiêu theo danh mục"
-          action={<Link href="/dashboard/budget" className="shrink-0 rounded-lg bg-indigo-50 px-2.5 py-2 text-xs font-semibold text-indigo-800 hover:bg-indigo-100">Quản lý</Link>}
+          action={<Link href="/dashboard/budget" className="shrink-0 rounded-lg bg-emerald-50 px-2.5 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">Quản lý</Link>}
         >
           {monthBudgets.length ? (
             <div className="space-y-4">
@@ -218,7 +218,7 @@ export function DashboardOverview() {
           className="overview-panel"
           title="Mục tiêu tiết kiệm"
           description="Từng bước dành dụm cho điều quan trọng"
-          action={<Link href="/dashboard/savings" className="shrink-0 rounded-lg bg-indigo-50 px-2.5 py-2 text-xs font-semibold text-indigo-800 hover:bg-indigo-100">Xem mục tiêu</Link>}
+          action={<Link href="/dashboard/savings" className="shrink-0 rounded-lg bg-emerald-50 px-2.5 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">Xem mục tiêu</Link>}
         >
           {goals.length ? (
             <div className="space-y-4">
@@ -232,7 +232,7 @@ export function DashboardOverview() {
                         <p className="truncate text-sm font-semibold text-slate-800">{goal.name}</p>
                         <p className="mt-0.5 text-xs text-slate-500">{formatMoney(goal.currentAmount)} / {formatMoney(goal.targetAmount)}</p>
                       </div>
-                      <span className="shrink-0 rounded-lg bg-indigo-50 px-2.5 py-2 text-xs font-semibold text-indigo-800 hover:bg-indigo-100">{Math.round(progress)}%</span>
+                      <span className="shrink-0 rounded-lg bg-emerald-50 px-2.5 py-2 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">{Math.round(progress)}%</span>
                     </div>
                     <div className="mt-3 h-2 overflow-hidden rounded-full bg-white">
                       <div className="overview-progress h-full rounded-full bg-amber-400" style={{ width: `${progress}%` }} />

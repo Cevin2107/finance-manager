@@ -98,13 +98,13 @@ export function BudgetManager() {
           <span className="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate-500">Chọn tháng</span>
           <input type="month" value={selectedMonth} onChange={(event) => setSelectedMonth(event.target.value)} className={inputClassName} />
         </label>
-        <div className="grid grid-cols-2 gap-3 rounded-2xl bg-indigo-50 p-4 text-indigo-950 sm:p-5">
+        <div className="grid grid-cols-2 gap-3 rounded-2xl bg-emerald-50 p-4 text-emerald-950 sm:p-5">
           <div>
-            <p className="text-sm text-indigo-800">Đã chi trong ngân sách</p>
+            <p className="text-sm text-emerald-800">Đã chi trong ngân sách</p>
             <p className="mt-2 break-words text-lg font-semibold [overflow-wrap:anywhere] sm:text-xl">{formatMoney(totalSpent)}</p>
           </div>
           <div>
-            <p className="text-sm text-indigo-800">Tổng hạn mức</p>
+            <p className="text-sm text-emerald-800">Tổng hạn mức</p>
             <p className="mt-2 break-words text-lg font-semibold [overflow-wrap:anywhere] sm:text-xl">{formatMoney(totalLimit)}</p>
           </div>
         </div>
@@ -119,7 +119,7 @@ export function BudgetManager() {
               const exceeded = spent > budget.limit;
 
               return (
-                <article key={budget.id} className="min-w-0 rounded-2xl border border-indigo-100 bg-indigo-50/45 p-4 sm:p-5">
+                <article key={budget.id} className="min-w-0 rounded-2xl border border-emerald-100 bg-emerald-50/45 p-4 sm:p-5">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
                       <span className={`rounded-xl p-2.5 ${exceeded ? 'bg-rose-50 text-rose-600' : 'bg-emerald-50 text-emerald-700'}`}>
@@ -136,7 +136,7 @@ export function BudgetManager() {
                     <p className="break-words text-lg font-semibold text-slate-900 [overflow-wrap:anywhere]">{formatMoney(spent)}</p>
                     <p className="text-sm text-slate-500">/ {formatMoney(budget.limit)}</p>
                   </div>
-                  <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-indigo-100">
+                  <div className="mt-3 h-2.5 overflow-hidden rounded-full bg-emerald-100">
                     <div className={`overview-progress h-full rounded-full ${exceeded ? 'bg-rose-500' : percent >= 80 ? 'bg-amber-400' : 'bg-emerald-600'}`} style={{ width: `${Math.min(100, percent)}%` }} />
                   </div>
                   <p className={`mt-2 text-xs font-medium ${exceeded ? 'text-rose-600' : 'text-slate-500'}`}>{percent}% hạn mức</p>

@@ -64,7 +64,7 @@ export function PublicMonthShare({ token }: { token: string }) {
               <PiggyBank size={23} />
             </span>
             <div className="relative">
-              <p className="text-sm font-semibold text-indigo-100">Sổ Thu Chi</p>
+              <p className="text-sm font-semibold text-emerald-100">Sổ Thu Chi</p>
               <h1 className="text-xl font-bold tracking-tight sm:text-3xl">Thu chi {monthLabel}</h1>
             </div>
           </header>
@@ -134,10 +134,10 @@ export function PublicMonthShare({ token }: { token: string }) {
   return (
     <main className="flex min-h-dvh items-center justify-center finance-gate px-4 py-[calc(2.5rem+env(safe-area-inset-top))]">
       <section className="finance-surface w-full max-w-md rounded-3xl border bg-white p-6 sm:p-9">
-        <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-100 text-indigo-700">
+        <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
           <LockKeyhole size={23} />
         </div>
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-indigo-700">
+        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-emerald-700">
           Sổ Thu Chi
         </p>
         <h1 className="mt-2 text-2xl font-semibold tracking-tight text-slate-950">
@@ -158,13 +158,13 @@ export function PublicMonthShare({ token }: { token: string }) {
               autoComplete="one-time-code"
               value={password}
               onChange={(event) => setPassword(event.target.value.replace(/\D/g, '').slice(0, 6))}
-              className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-center font-mono text-xl tracking-[0.4em] text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+              className="min-h-12 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-center font-mono text-xl tracking-[0.4em] text-slate-900 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10"
             />
           </label>
           <button
             type="submit"
             disabled={isLoading || password.length !== 6}
-            className="finance-primary inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-indigo-700 px-4 text-sm font-semibold text-white transition hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-60"
+            className="finance-primary inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isLoading ? 'Đang kiểm tra…' : 'Xem báo cáo tháng'}
           </button>

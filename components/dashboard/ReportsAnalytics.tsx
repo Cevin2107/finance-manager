@@ -71,7 +71,7 @@ export function ReportsAnalytics() {
             aria-label="Khoảng thời gian báo cáo"
             value={range}
             onChange={(event) => setRange(Number(event.target.value))}
-            className="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-700 outline-none focus:border-indigo-500 sm:w-auto"
+            className="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm font-medium text-slate-700 outline-none focus:border-emerald-500 sm:w-auto"
           >
             <option value={3}>3 tháng gần nhất</option>
             <option value={6}>6 tháng gần nhất</option>
@@ -91,8 +91,8 @@ export function ReportsAnalytics() {
           <p className="mt-4 text-sm text-slate-500">Tổng tiền ra</p>
           <p className="mt-1 break-words text-xl font-semibold text-slate-950 [overflow-wrap:anywhere] sm:text-2xl">{formatMoney(expense)}</p>
         </div>
-        <div className="col-span-2 min-w-0 rounded-2xl border border-indigo-100 bg-indigo-50 p-4 sm:col-span-1 sm:p-5">
-          <span className="inline-flex rounded-xl bg-indigo-100 p-2.5 text-indigo-700"><CircleDollarSign size={19} /></span>
+        <div className="col-span-2 min-w-0 rounded-2xl border border-emerald-100 bg-emerald-50 p-4 sm:col-span-1 sm:p-5">
+          <span className="inline-flex rounded-xl bg-emerald-100 p-2.5 text-emerald-700"><CircleDollarSign size={19} /></span>
           <p className="mt-4 text-sm text-slate-500">Tỷ lệ tiết kiệm</p>
           <p className="mt-1 text-xl font-semibold text-slate-950 sm:text-2xl">{savingsRate}%</p>
         </div>
@@ -132,7 +132,7 @@ export function ReportsAnalytics() {
                     <span className="break-words text-right font-semibold text-slate-900 [overflow-wrap:anywhere]">{formatMoney(value)}</span>
                   </div>
                   <div className="h-2 overflow-hidden rounded-full bg-slate-100">
-                    <div className="overview-progress h-full rounded-full bg-indigo-500" style={{ width: `${Math.max(3, (value / largestCategory) * 100)}%` }} />
+                    <div className="overview-progress h-full rounded-full bg-emerald-500" style={{ width: `${Math.max(3, (value / largestCategory) * 100)}%` }} />
                   </div>
                 </div>
               ))}

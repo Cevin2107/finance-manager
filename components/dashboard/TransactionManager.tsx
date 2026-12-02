@@ -180,7 +180,7 @@ export function TransactionManager({ initialOpen = false }: { initialOpen?: bool
             </button>
           )}
         </div>
-        <div className="grid grid-cols-3 rounded-xl bg-indigo-50 p-1 sm:col-span-2 xl:col-auto">
+        <div className="grid grid-cols-3 rounded-xl bg-emerald-50 p-1 sm:col-span-2 xl:col-auto">
           {([
             ['all', 'Tất cả'],
             ['income', 'Khoản thu'],
@@ -191,7 +191,7 @@ export function TransactionManager({ initialOpen = false }: { initialOpen?: bool
               type="button"
               onClick={() => setTypeFilter(value)}
               aria-pressed={typeFilter === value}
-              className={`min-h-10 rounded-lg px-3 py-2 text-sm font-semibold transition ${typeFilter === value ? 'bg-white text-indigo-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
+              className={`min-h-10 rounded-lg px-3 py-2 text-sm font-semibold transition ${typeFilter === value ? 'bg-white text-emerald-800 shadow-sm' : 'text-slate-500 hover:text-slate-800'}`}
             >
               {label}
             </button>
@@ -207,7 +207,7 @@ export function TransactionManager({ initialOpen = false }: { initialOpen?: bool
         {visibleTransactions.length ? (
           <div className="divide-y divide-slate-100">
             {visibleTransactions.map((transaction) => (
-              <div key={transaction.id} className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-3 transition-colors hover:bg-indigo-50/45 sm:px-5 xl:grid-cols-[1.4fr_1fr_1.2fr_1fr_auto] xl:gap-4">
+              <div key={transaction.id} className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 px-4 py-3 transition-colors hover:bg-emerald-50/45 sm:px-5 xl:grid-cols-[1.4fr_1fr_1.2fr_1fr_auto] xl:gap-4">
                 <div className="flex min-w-0 items-center gap-3">
                   <span className={`rounded-xl p-2.5 ${transaction.type === 'income' ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-600'}`}>
                     {transaction.type === 'income' ? <ArrowDownLeft size={18} /> : <ArrowUpRight size={18} />}
@@ -249,11 +249,11 @@ export function TransactionManager({ initialOpen = false }: { initialOpen?: bool
           className="finance-sheet fixed inset-x-0 top-auto bottom-0 m-0 max-h-[calc(100dvh-0.5rem)] w-full max-w-none overflow-hidden rounded-t-3xl bg-white shadow-xl backdrop:bg-slate-950/50 backdrop:backdrop-blur-[2px] sm:inset-0 sm:m-auto sm:max-h-[90dvh] sm:max-w-lg sm:rounded-3xl"
         >
           <form onSubmit={submit} noValidate className="flex max-h-[inherit] flex-col">
-            <header className="flex shrink-0 items-center justify-between border-b border-indigo-100 px-5 py-3.5">
+            <header className="flex shrink-0 items-center justify-between border-b border-emerald-100 px-5 py-3.5">
               <h2 id="transaction-dialog-title" className="text-xl font-bold tracking-tight text-slate-950">
                 {editing ? 'Sửa giao dịch' : 'Thêm giao dịch'}
               </h2>
-              <button type="button" aria-label="Đóng" disabled={isSaving} onClick={() => dialogRef.current?.close()} className="grid size-11 place-items-center rounded-xl text-slate-500 hover:bg-indigo-50">
+              <button type="button" aria-label="Đóng" disabled={isSaving} onClick={() => dialogRef.current?.close()} className="grid size-11 place-items-center rounded-xl text-slate-500 hover:bg-emerald-50">
                 <X size={20} />
               </button>
             </header>
@@ -280,12 +280,12 @@ export function TransactionManager({ initialOpen = false }: { initialOpen?: bool
                   );
                 })}
               </div>
-              <div className="space-y-2 rounded-2xl border border-indigo-100 bg-indigo-50/50 p-3.5 [&_input]:text-xl [&_input]:font-bold [&_input]:tabular-nums">
+              <div className="space-y-2 rounded-2xl border border-emerald-100 bg-emerald-50/50 p-3.5 [&_input]:text-xl [&_input]:font-bold [&_input]:tabular-nums">
                 <MoneyInput key={form.type} label="Số tiền" required placeholder="0" value={form.amount} onChange={(amount) => setForm({ ...form, amount })} />
                 {!form.amount && !editing && (
                   <div className="flex flex-wrap gap-2" aria-label="Mức tiền nhanh">
                     {(form.type === 'expense' ? [20_000, 50_000, 100_000] : [100_000, 500_000, 1_000_000]).map((amount) => (
-                      <button key={amount} type="button" onClick={() => setForm({ ...form, amount })} className="min-h-11 rounded-xl border border-indigo-100 bg-white px-3 text-xs font-semibold text-indigo-800 hover:bg-indigo-100">
+                      <button key={amount} type="button" onClick={() => setForm({ ...form, amount })} className="min-h-11 rounded-xl border border-emerald-100 bg-white px-3 text-xs font-semibold text-emerald-800 hover:bg-emerald-100">
                         {formatMoney(amount)}
                       </button>
                     ))}
@@ -301,7 +301,7 @@ export function TransactionManager({ initialOpen = false }: { initialOpen?: bool
                       type="button"
                       aria-pressed={form.category === category}
                       onClick={() => setForm({ ...form, category })}
-                      className={`min-h-11 rounded-xl border px-3 text-sm font-semibold ${form.category === category ? 'border-indigo-200 bg-indigo-100 text-indigo-800' : 'border-slate-200 bg-white text-slate-600 hover:bg-indigo-50'}`}
+                      className={`min-h-11 rounded-xl border px-3 text-sm font-semibold ${form.category === category ? 'border-emerald-200 bg-emerald-100 text-emerald-800' : 'border-slate-200 bg-white text-slate-600 hover:bg-emerald-50'}`}
                     >
                       {category}
                     </button>
@@ -312,7 +312,7 @@ export function TransactionManager({ initialOpen = false }: { initialOpen?: bool
                 </select>
               </div>
               <div className="rounded-xl border border-slate-200">
-                <button type="button" aria-expanded={showDetails} aria-controls="transaction-details" onClick={() => setShowDetails(!showDetails)} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-3 text-left text-sm font-semibold text-indigo-800 hover:bg-indigo-50">
+                <button type="button" aria-expanded={showDetails} aria-controls="transaction-details" onClick={() => setShowDetails(!showDetails)} className="flex min-h-11 w-full items-center justify-between gap-2 rounded-xl px-3 text-left text-sm font-semibold text-emerald-800 hover:bg-emerald-50">
                   Ngày và ghi chú
                   <span className="text-xs font-medium text-slate-500">{form.date === today() ? 'Hôm nay' : form.date ? dateLabel : 'Chọn ngày'}</span>
                 </button>
@@ -328,14 +328,14 @@ export function TransactionManager({ initialOpen = false }: { initialOpen?: bool
                 </div>
               </div>
             </fieldset>
-            <footer className="shrink-0 border-t border-indigo-100 bg-white px-5 pt-3 pb-[calc(.75rem+env(safe-area-inset-bottom))]">
+            <footer className="shrink-0 border-t border-emerald-100 bg-white px-5 pt-3 pb-[calc(.75rem+env(safe-area-inset-bottom))]">
               {saveError && <p role="alert" className="mb-2 rounded-lg bg-rose-50 px-3 py-2 text-sm text-rose-800">{saveError}</p>}
               <div className="grid grid-cols-1 gap-2 min-[360px]:has-[button[value=another]]:grid-cols-[1fr_auto]">
                 <button type="submit" disabled={isSaving} className={primaryButtonClassName}>
                   {isSaving ? 'Đang lưu…' : editing ? 'Lưu thay đổi' : 'Lưu giao dịch'}
                 </button>
                 {!editing && (
-                  <button type="submit" value="another" disabled={isSaving} className="min-h-11 rounded-xl border border-indigo-200 px-3 text-sm font-semibold text-indigo-800 hover:bg-indigo-50 disabled:opacity-60">
+                  <button type="submit" value="another" disabled={isSaving} className="min-h-11 rounded-xl border border-emerald-200 px-3 text-sm font-semibold text-emerald-800 hover:bg-emerald-50 disabled:opacity-60">
                     Lưu và thêm tiếp
                   </button>
                 )}

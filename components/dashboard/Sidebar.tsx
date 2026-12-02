@@ -48,7 +48,7 @@ export function Sidebar() {
   const navigationContent = (
     <>
       <div className="flex items-center gap-3 px-5 py-6">
-        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-indigo-700 text-white shadow-md shadow-indigo-700/25">
+        <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-700 text-white shadow-md shadow-emerald-700/25">
           <PiggyBank size={23} strokeWidth={2.2} />
         </div>
         <div>
@@ -70,7 +70,7 @@ export function Sidebar() {
               className={clsx(
                 'flex items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition',
                 active
-                  ? 'bg-indigo-100/75 font-semibold text-indigo-800'
+                  ? 'bg-emerald-100/75 font-semibold text-emerald-800'
                   : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               )}
             >
@@ -104,7 +104,7 @@ export function Sidebar() {
     <>
       <div className="fixed inset-x-0 top-0 z-30 flex h-[calc(4rem+env(safe-area-inset-top))] items-center justify-between border-b border-slate-200 bg-white px-4 pt-[env(safe-area-inset-top)] lg:hidden">
         <Link href="/dashboard" className="flex items-center gap-2 font-semibold text-slate-900">
-          <PiggyBank size={21} className="text-indigo-700" />
+          <PiggyBank size={21} className="text-emerald-700" />
           Sổ Thu Chi
         </Link>
         <button
@@ -118,15 +118,15 @@ export function Sidebar() {
         </button>
       </div>
 
-      <nav aria-label="Điều hướng chính" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-indigo-100 bg-white/95 px-1 pt-1.5 pb-[calc(.375rem+env(safe-area-inset-bottom))] shadow-[0_-4px_24px_#312e8110] backdrop-blur lg:hidden">
+      <nav aria-label="Điều hướng chính" className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-emerald-100 bg-white/95 px-1 pt-1.5 pb-[calc(.375rem+env(safe-area-inset-bottom))] shadow-[0_-4px_24px_#064e3b10] backdrop-blur lg:hidden">
         {navigation.map(({ name, mobileName, href, icon: Icon }) => {
           const active = isActive(href);
           return (
             <Link key={href} href={href} aria-current={active ? 'page' : undefined} className={clsx(
               'flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-xl px-0.5 py-0.5 text-center text-[10px] font-semibold leading-tight',
-              active ? 'text-indigo-800' : 'text-slate-600 hover:text-indigo-800',
+              active ? 'text-emerald-800' : 'text-slate-600 hover:text-emerald-800',
             )}>
-              <span className={clsx('rounded-full px-3 py-1', active && 'bg-indigo-100')}>
+              <span className={clsx('rounded-full px-3 py-1', active && 'bg-emerald-100')}>
                 <Icon size={18} aria-hidden="true" />
               </span>
               {mobileName ?? name}
@@ -146,7 +146,7 @@ export function Sidebar() {
 
       <aside
         className={clsx(
-          'fixed inset-y-0 left-0 z-40 flex max-h-dvh w-64 flex-col overflow-y-auto overscroll-contain border-r border-indigo-100 bg-white pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] transition-transform lg:translate-x-0',
+          'fixed inset-y-0 left-0 z-40 flex max-h-dvh w-64 flex-col overflow-y-auto overscroll-contain border-r border-emerald-100 bg-white pb-[env(safe-area-inset-bottom)] pt-[env(safe-area-inset-top)] transition-transform lg:translate-x-0',
           isOpen ? 'visible translate-x-0' : 'invisible -translate-x-full lg:visible'
         )}
       >

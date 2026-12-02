@@ -75,9 +75,9 @@ export function AccessLoginForm() {
                   autoComplete="current-password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  className="min-h-12 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-12 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                  className="min-h-12 w-full rounded-xl border border-slate-200 bg-white pl-10 pr-12 text-sm text-slate-900 outline-none focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10"
                 />
-                <button type="button" aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'} onClick={() => setShowPassword(!showPassword)} className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-xl text-slate-500 hover:text-indigo-800">
+                <button type="button" aria-label={showPassword ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'} onClick={() => setShowPassword(!showPassword)} className="absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-xl text-slate-500 hover:text-emerald-800">
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </span>
@@ -87,7 +87,7 @@ export function AccessLoginForm() {
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(event) => setRememberMe(event.target.checked)}
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-indigo-700"
+                className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-emerald-700"
               />
               <span>
                 <span className="block font-medium text-slate-800">Lưu đăng nhập trên thiết bị này</span>
@@ -104,7 +104,7 @@ export function AccessLoginForm() {
             <button
               type="submit"
               disabled={isSubmitting || !password}
-              className="finance-primary inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-indigo-700 px-4 text-sm font-semibold text-white transition hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-60 gap-2"
+              className="finance-primary inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60 gap-2"
             >
               {isSubmitting ? 'Đang kiểm tra…' : 'Đăng nhập'}
               {!isSubmitting && <ArrowRight size={17} aria-hidden="true" />}

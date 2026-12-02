@@ -77,7 +77,7 @@ export function ShareMonthButton({ className }: { className?: string } = {}) {
       <button
         type="button"
         onClick={() => setIsOpen(true)}
-        className={className ?? "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-indigo-200 bg-white px-4 py-2.5 text-sm font-semibold text-indigo-800 transition hover:bg-indigo-50 sm:w-auto"}
+        className={className ?? "inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-white px-4 py-2.5 text-sm font-semibold text-emerald-800 transition hover:bg-emerald-50 sm:w-auto"}
       >
         <Share2 size={17} />
         Chia sẻ tháng này
@@ -93,7 +93,7 @@ export function ShareMonthButton({ className }: { className?: string } = {}) {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-semibold text-indigo-700">{monthLabel}</p>
+                <p className="text-sm font-semibold text-emerald-700">{monthLabel}</p>
                 <h2 id="share-month-title" className="mt-1 text-xl font-semibold text-slate-950">
                   Chia sẻ thu chi tháng này
                 </h2>
@@ -118,7 +118,7 @@ export function ShareMonthButton({ className }: { className?: string } = {}) {
                   <select
                     value={expirationDays}
                     onChange={(event) => setExpirationDays(Number(event.target.value))}
-                    className="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-indigo-500"
+                    className="min-h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-sm text-slate-900 outline-none focus:border-emerald-500"
                   >
                     {expirationOptions.map((option) => (
                       <option key={option.days} value={option.days}>{option.label}</option>
@@ -140,12 +140,12 @@ export function ShareMonthButton({ className }: { className?: string } = {}) {
                     className="min-h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm text-slate-700 outline-none"
                   />
                 </label>
-                <div className="rounded-xl bg-indigo-50 p-4">
-                  <p className="text-sm font-medium text-indigo-950">Mã truy cập</p>
-                  <p className="mt-1 font-mono text-2xl font-bold tracking-[0.3em] text-indigo-800">
+                <div className="rounded-xl bg-emerald-50 p-4">
+                  <p className="text-sm font-medium text-emerald-950">Mã truy cập</p>
+                  <p className="mt-1 font-mono text-2xl font-bold tracking-[0.3em] text-emerald-800">
                     {share.password}
                   </p>
-                  <p className="mt-2 text-xs text-indigo-800">
+                  <p className="mt-2 text-xs text-emerald-800">
                     Hết hạn: {new Date(share.expiresAt).toLocaleString('vi-VN')}
                   </p>
                 </div>
@@ -164,7 +164,7 @@ export function ShareMonthButton({ className }: { className?: string } = {}) {
                 <button
                   type="button"
                   onClick={copyLink}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-indigo-700 px-4 text-sm font-semibold text-white hover:bg-indigo-800"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800"
                 >
                   <Copy size={17} />
                   Sao chép liên kết
@@ -174,7 +174,7 @@ export function ShareMonthButton({ className }: { className?: string } = {}) {
                   type="button"
                   onClick={createShare}
                   disabled={isCreating}
-                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-indigo-700 px-4 text-sm font-semibold text-white hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Share2 size={17} />
                   {isCreating ? 'Đang tạo…' : 'Tạo liên kết'}

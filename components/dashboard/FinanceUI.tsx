@@ -23,7 +23,7 @@ export function PageHeader({
         <h1 className="text-[1.9rem] leading-tight font-bold tracking-tight sm:text-[2.65rem]">
           {title}
         </h1>
-        <p className="mt-2 max-w-xl text-sm leading-6 text-indigo-100">
+        <p className="mt-2 max-w-xl text-sm leading-6 text-emerald-100">
           {description}
         </p>
       </div>
@@ -67,8 +67,8 @@ export function EmptyState({
   description: string;
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-indigo-200 bg-indigo-50/50 px-4 py-8 text-center">
-      <span className="mb-3 inline-flex rounded-xl bg-indigo-100 p-2.5 text-indigo-700"><WalletCards size={20} aria-hidden="true" /></span>
+    <div className="rounded-2xl border border-dashed border-emerald-200 bg-emerald-50/50 px-4 py-8 text-center">
+      <span className="mb-3 inline-flex rounded-xl bg-emerald-100 p-2.5 text-emerald-700"><WalletCards size={20} aria-hidden="true" /></span>
       <p className="font-semibold text-slate-800">{title}</p>
       <p className="mt-1 text-sm text-slate-500">{description}</p>
     </div>
@@ -76,7 +76,7 @@ export function EmptyState({
 }
 
 export const inputClassName =
-  'min-h-11 min-w-0 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10';
+  'min-h-11 min-w-0 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:ring-4 focus:ring-emerald-500/10';
 
 export const primaryButtonClassName =
-  'inline-flex min-h-11 items-center justify-center gap-2 finance-primary rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-60';
+  'inline-flex min-h-11 items-center justify-center gap-2 finance-primary rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60';
